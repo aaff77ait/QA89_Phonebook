@@ -15,7 +15,7 @@ def test_registration_success(driver):
 
     assert registration_page.is_registered() is True
 
-def test_login_failure_wrong_email(driver):
+def test_registration_failure_wrong_email(driver):
     registration_page = RegistrationPage(driver)
 
     registration_page.open_registration_form()
@@ -27,7 +27,7 @@ def test_login_failure_wrong_email(driver):
     registration_page.accept_alert()
 
 
-def test_login_failure_wrong_password(driver):
+def test_registration_failure_wrong_password(driver):
     registration_page = RegistrationPage(driver)
 
     registration_page.open_registration_form()
@@ -39,7 +39,7 @@ def test_login_failure_wrong_password(driver):
     registration_page.accept_alert()
 
 
-def test_login_failure_existing_user(driver):
+def test_registration_failure_existing_user(driver):
     registration_page = RegistrationPage(driver)
 
     registration_page.open_registration_form()
