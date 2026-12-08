@@ -11,8 +11,8 @@ def test_login_success(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
-    login_page.fill_email_field(VALID_EMAIL)
-    login_page.fill_password_field(VALID_PASSWORD)
+    login_page.fill_email(VALID_EMAIL)
+    login_page.fill_password(VALID_PASSWORD)
     login_page.submit_login()
     # time.sleep(5)
 
@@ -22,8 +22,8 @@ def test_login_failure_wrong_email(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
-    login_page.fill_email_field(INVALID_EMAIL)
-    login_page.fill_password_field(VALID_PASSWORD)
+    login_page.fill_email(INVALID_EMAIL)
+    login_page.fill_password(VALID_PASSWORD)
     login_page.submit_login()
 
     # Browser ALERT is displayed
@@ -35,8 +35,8 @@ def test_login_failure_wrong_password(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
-    login_page.fill_email_field(VALID_EMAIL)
-    login_page.fill_password_field(INVALID_PASSWORD)
+    login_page.fill_email(VALID_EMAIL)
+    login_page.fill_password(INVALID_PASSWORD)
     login_page.submit_login()
 
     # Browser ALERT is displayed
@@ -49,8 +49,8 @@ def test_login_failure_unregistered_user(driver):
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
-    login_page.fill_email_field(UNREG_EMAIL)
-    login_page.fill_password_field(UNREG_PASSWORD)
+    login_page.fill_email(UNREG_EMAIL)
+    login_page.fill_password(UNREG_PASSWORD)
     login_page.submit_login()
 
     # Browser ALERT is displayed
