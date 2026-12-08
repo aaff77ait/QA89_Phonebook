@@ -18,9 +18,9 @@ def test_registration_success(driver):
     registration_page.submit_registration()
     assert registration_page.is_register() is True
 
+
 def test_registration_with_invalid_email(driver):
     registration_page = RegistrationPage(driver)
-
 
     user = User(
         "maria_testgm.com",
@@ -32,6 +32,7 @@ def test_registration_with_invalid_email(driver):
     registration_page.submit_registration()
     assert "Wrong email or password format" in registration_page.get_alert_text()
     registration_page.accept_alert()
+
 
 def test_registration_with_invalid_password(driver):
     registration_page = RegistrationPage(driver)
@@ -46,6 +47,7 @@ def test_registration_with_invalid_password(driver):
     registration_page.submit_registration()
     assert "Wrong email or password format" in registration_page.get_alert_text()
     registration_page.accept_alert()
+
 
 def test_registration_with_already_existed_user(driver):
     registration_page = RegistrationPage(driver)
