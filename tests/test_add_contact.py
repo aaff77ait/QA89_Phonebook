@@ -3,6 +3,7 @@ from faker import Faker
 
 from models.contact import Contact
 from pages.add_contact_page import ContactPage
+from pages.contacts_page import ContactsPage
 
 fake = Faker()
 def test_add_contact_success_all_fields(authenticated_driver):
@@ -49,3 +50,48 @@ def test_add_contact_success_req_fields(authenticated_driver):
     assert contact_page.contact_card_visible(contact.phone)
 
 
+def test_add_contact_invalid_phone_too_short(authenticated_driver):
+    contact_page = ContactPage(authenticated_driver)
+
+    contact_example = Contact(
+        name=fake.name(),
+        last_name=fake.last_name(),
+        phone="123",
+        email=fake.unique.email(),
+        address=fake.address(),
+        description=fake.sentence(nb_words=5)
+    )
+    contact_page.create_contact(contact_example)
+    assert contact_page.get_alert_text().strip() == "Phone not valid: Phone number must contain only digits! And length min 10, max 15!".strip()
+    contact_page.accept_alert()
+
+
+def test_add_contact_invalid_phone_too_long(authenticated_driver):
+    contact_page = ContactPage(authenticated_driver)
+
+    contact_example = Contact(
+        name=fake.name(),
+        last_name=fake.last_name(),
+        phone="12345678901234567890",
+        email=fake.unique.email(),
+        address=fake.address(),
+        description=fake.sentence(nb_words=5)
+    )
+    contact_page.create_contact(contact_example)
+    assert contact_page.get_alert_text().strip() == "Phone not valid: Phone number must contain only digits! And length min 10, max 15!".strip()
+    contact_page.accept_alert()
+
+def test_add_contact_invalid_phone_letters(authenticated_driver):
+    contact_page = ContactPage(authenticated_driver)
+
+    contact_example = Contact(
+        name=fake.name(),
+        last_name=fake.last_name(),
+        phone="AAAAABBBBBCC",
+        email=fake.unique.email(),
+        address=fake.address(),
+        description=fake.sentence(nb_words=5)
+    )
+    contact_page.create_contact(contact_example)
+    assert contact_page.get_alert_text().strip() == "Phone not valid: Phone number must contain only digits! And length min 10, max 15!".strip()
+    contact_page.accept_alert()
